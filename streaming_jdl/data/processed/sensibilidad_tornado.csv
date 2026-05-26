@@ -1,0 +1,6 @@
+parametro,qos_base,impacto_bajo,impacto_alto,rango_impacto,valor_bajo,valor_alto
+Lambda,0.8883,-0.038,0.0426,0.0806,9.6,14.4
+Duracion Sesion (min),0.8883,-0.0368,0.0412,0.078,12.0,18.0
+Capacidad BW (Mbps),0.8883,-0.044,0.0314,0.0754,400.0,600.0
+Probabilidad 4K,0.8883,0.005,0.0352,0.0303,0.2,0.3
+Probabilidad HD,0.8883,-0.0031,0.0006,0.0037,0.4,0.6

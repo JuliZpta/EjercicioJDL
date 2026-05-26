@@ -1,0 +1,13 @@
+variable,media,desviacion_estandar,cv_porcentaje,consenso_alcanzado,peso_final,rank
+ancho_banda_utilizado,8.4,0.89,9.5,SI,8.4,1
+usuarios_simultaneos,8.4,0.55,5.8,SI,8.4,2
+tasa_llegada_usuarios,7.6,0.89,10.5,SI,7.6,3
+distribucion_calidad_video,7.4,1.14,13.8,SI,7.4,4
+tasa_desconexiones_forzadas,7.4,1.14,13.8,SI,7.4,5
+duracion_promedio_sesion,7.4,0.89,10.8,SI,7.4,6
+capacidad_maxima_servidor,7.2,0.84,10.4,SI,7.2,7
+latencia_red,7.0,1.0,12.8,SI,7.0,8
+throughput_usuarios,6.8,0.84,11.0,SI,6.8,9
+factor_utilizacion,6.6,1.14,15.5,SI,6.6,10
+cola_usuarios_espera,6.4,1.14,15.9,SI,6.4,11
+porcentaje_buffering,5.8,0.84,12.9,SI,5.8,12

@@ -1,0 +1,18 @@
+regla_id,uso_bw,saturacion,tasa_desconexion,nivel_riesgo,justificacion_delphi
+1,bajo,baja,baja,bajo,"E1,E4: Con baja demanda y poca saturacion, sistema opera normal"
+2,bajo,media,baja,bajo,E3: Saturacion media sin sobrecarga de BW es manejable
+3,bajo,alta,baja,medio,"E2,E5: Alta saturacion de usuarios anticipa degradacion"
+4,bajo,baja,alta,medio,"E4: Desconexiones altas son sintoma de problema, aunque BW este libre"
+5,bajo,baja,media,bajo,"E1: BW bajo con usuarios pocos, sistema estable"
+6,medio,baja,baja,bajo,"E1,E3: BW medio con pocos usuarios, aun hay margen"
+7,medio,media,media,medio,E1-E5 (CONSENSO): Punto medio en todas las variables = riesgo medio
+8,medio,alta,baja,medio,"E3: Muchos usuarios con BW medio, se acerca a saturacion"
+9,medio,media,alta,alto,E4: Desconexiones altas + BW medio indican problema serio
+10,medio,alta,media,alto,"E2,E5: Combinacion de alta saturacion y desconexion media es critica"
+11,alto,baja,baja,medio,E3: BW alto con pocos usuarios puede indicar ineficiencia
+12,alto,media,baja,medio,"E1: BW alto con saturacion media, sistema bajo presion"
+13,alto,alta,baja,alto,E1-E5 (CONSENSO): BW alto + saturacion alta = riesgo alto
+14,alto,baja,alta,alto,E4: Desconexiones altas independientemente de otras variables
+15,alto,alta,alta,alto,"E1-E5 (CONSENSO UNANIME): Maximo riesgo, intervencion inmediata"
+16,bajo,media,alta,alto,E4: Tasa de desconexion alta es critica (regla independiente)
+17,alto,media,alta,alto,E4: Tasa de desconexion alta domina sobre otras variables

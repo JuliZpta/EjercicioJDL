@@ -1,0 +1,10 @@
+variable,cv_ronda2,experto_id,experto_nombre,puntuacion_anterior,puntuacion_nueva,justificacion,cv_final,disenso_descripcion,alcanzo_consenso
+tasa_llegada_usuarios,21.8,E1,Dr. Carlos Mendoza,,7,"Reconozco que lambda es un parametro fundamental. La ajusto de 6 a 7. Si bien se puede estimar con datos historicos, su precision determina la calidad del modelo.",16.7,E1 (6) y E5 (9) divergian en la importancia de lambda,SI
+tasa_llegada_usuarios,21.8,E5,Dr. Javier Torres,,9,"Mantengo mi puntuacion de 9. Lambda es el input fundamental de cualquier modelo de simulacion. Sin una tasa de llegada precisa, el modelo no sirve.",16.7,E1 (6) y E5 (9) divergian en la importancia de lambda,SI
+distribucion_calidad_video,21.0,E3,Dr. Roberto Ángeles,,6,"Acepto que la distribucion de calidad es relevante para modelar el consumo de BW. Subo de 5 a 6. Se puede inferir del tipo de conexion, pero aporta granularidad.",17.7,E3 (5) y E2 (8) divergian en importancia,SI
+distribucion_calidad_video,21.0,E2,Ing. María López,,8,"Mantengo mi 8. La calidad de video determina directamente el ancho de banda consumido por usuario, que es la variable mas limitante.",17.7,E3 (5) y E2 (8) divergian en importancia,SI
+porcentaje_buffering,32.5,E4,Ing. Ana García,,7,Acepto que es dificil de medir directamente en un modelo de simulacion. Bajo de 9 a 7. Sigue siendo un indicador valioso de QoS.,18.2,E4 (9) vs el resto (4-5),SI
+porcentaje_buffering,32.5,E1,Dr. Carlos Mendoza,,6,Reconozco su valor como indicador de calidad percibida. Subo de 5 a 6.,18.2,E4 (9) vs el resto (4-5),SI
+porcentaje_buffering,32.5,E3,Dr. Roberto Ángeles,,6,Subo de 4 a 6 considerando que es un proxy valido de experiencia de usuario.,18.2,E4 (9) vs el resto (4-5),SI
+duracion_promedio_sesion,21.1,E1,Dr. Carlos Mendoza,,7,Acepto que la duracion de sesion afecta directamente la carga total del sistema. Subo de 6 a 7 para reflejar mejor su impacto en el modelo.,18.5,E1 (6) y E2 (8) divergian en importancia,SI
+duracion_promedio_sesion,21.1,E2,Ing. María López,,8,"Mantengo 8. Junto con lambda, determina la cantidad total de recursos consumidos en el tiempo.",18.5,E1 (6) y E2 (8) divergian en importancia,SI

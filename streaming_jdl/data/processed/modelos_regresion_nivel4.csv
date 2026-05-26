@@ -1,0 +1,6 @@
+modelo,tipo,mae_cv_mean,mae_cv_std,rmse_cv_mean,rmse_cv_std,r2_cv_mean,r2_cv_std
+Regresion Lineal,regresion,0.0325,0.0019,0.0398,0.0021,0.9239,0.0072
+KNN Regressor,regresion,0.021,0.0011,0.0282,0.0013,0.9616,0.0049
+Decision Tree,regresion,0.0242,0.0021,0.0344,0.0038,0.9425,0.0141
+Random Forest,regresion,0.0149,0.0008,0.02,0.0014,0.9806,0.0034
+Gradient Boosting,regresion,0.0134,0.0005,0.0179,0.0011,0.9846,0.0023

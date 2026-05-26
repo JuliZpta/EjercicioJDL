@@ -1,0 +1,10 @@
+variable,correlacion_abs,var_delphi,peso_delphi,seleccionada,justificacion_estadistica,justificacion_experta
+I_latencia,0.717,latencia_red,7.0,True,Correlacion significativa con I_QoS (|r|=0.717),Prioridad moderada o baja segun panel Delphi
+latencia_ms,0.717,latencia_red,7.0,True,Correlacion significativa con I_QoS (|r|=0.717),Prioridad moderada o baja segun panel Delphi
+I_uso_BW,0.684,ancho_banda_utilizado,8.4,True,Correlacion significativa con I_QoS (|r|=0.684),Alta prioridad segun panel Delphi (peso=8.4)
+I_saturacion,0.6,usuarios_simultaneos,8.4,True,Correlacion significativa con I_QoS (|r|=0.600),Alta prioridad segun panel Delphi (peso=8.4)
+I_tasa_desc,0.546,tasa_desconexiones_forzadas,7.4,True,Correlacion significativa con I_QoS (|r|=0.546),Alta prioridad segun panel Delphi (peso=7.4)
+bw_utilizado_mbps,0.516,ancho_banda_utilizado,8.4,True,Correlacion significativa con I_QoS (|r|=0.516),Alta prioridad segun panel Delphi (peso=8.4)
+usuarios_conectados,0.515,usuarios_simultaneos,8.4,True,Correlacion significativa con I_QoS (|r|=0.515),Alta prioridad segun panel Delphi (peso=8.4)
+duracion_sesion_min,0.023,duracion_promedio_sesion,7.4,True,Correlacion debil con I_QoS (|r|=0.023),Alta prioridad segun panel Delphi (peso=7.4)
+velocidad_descarga_usuario_mbps,0.003,throughput_usuarios,6.8,False,Correlacion debil con I_QoS (|r|=0.003),Prioridad moderada o baja segun panel Delphi

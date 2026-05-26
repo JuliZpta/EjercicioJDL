@@ -1,0 +1,4 @@
+modelo,tipo,accuracy_cv_mean,accuracy_cv_std,f1_macro_cv_mean,f1_macro_cv_std
+Decision Tree,clasificacion,0.948,0.0262,0.9431,0.0277
+Random Forest,clasificacion,0.959,0.0188,0.9549,0.0199
+Gradient Boosting,clasificacion,0.956,0.0206,0.9518,0.0219
