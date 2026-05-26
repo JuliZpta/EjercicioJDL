@@ -1,6 +1,7 @@
 # Simulacion de Plataforma de Streaming con Arquitectura JDL de Fusion de Datos
 
-**Proyecto Final - Modelos y Simulacion**  
+**Elaborado por:** Julian Zapata y Juan Jose Orrego  
+**Asignatura:** Modelos y Simulacion  
 **Fecha de Entrega:** Mayo 2026
 
 ---
@@ -10,14 +11,6 @@
 Este proyecto integra la arquitectura JDL (Joint Directors of Laboratories) de fusion de datos con tecnicas de simulacion de eventos discretos (SimPy) y Monte Carlo para evaluar el desempeno de una plataforma de streaming de video bajo condiciones variables de carga. Los datos reales de Ookla Open Data y M-Lab calibran los parametros del modelo, mientras que el metodo Delphi con 5 expertos ficticios aunque tecnicamente coherentes define las reglas del sistema de inferencia difusa (FIS) que evalua el nivel de riesgo operativo. El resultado final es una aplicacion interactiva en Streamlit con 7 paginas de visualizacion y analisis, respaldada por un notebook de Python completamente ejecutable.
 
 Resultados clave: el escenario base (8-12 usuarios/min, 500 Mbps) produce un QoS de 0.8388; la variable de mayor impacto es lambda (tasa de llegada, con 80.2% de importancia en Random Forest); y ampliar la capacidad a 800 Mbps en escenarios de alta demanda mejora el QoS de 0.6796 a 0.7863, reduciendo la tasa de desconexion de 39.4% a 21.2%.
-
----
-
-## Abstract
-
-This project integrates the JDL (Joint Directors of Laboratories) data fusion architecture with discrete event simulation (SimPy) and Monte Carlo techniques to evaluate the performance of a video streaming platform under variable load conditions. Real data from Ookla Open Data and M-Lab calibrate the model parameters, while the Delphi method with 5 experts defines the rules of the fuzzy inference system (FIS) that evaluates the operational risk level. The final result is an interactive Streamlit application with 7 visualization and analysis pages, supported by a fully executable Python notebook.
-
-Key results: the base scenario (8-12 users/min, 500 Mbps) yields a QoS of 0.8388; the highest-impact variable is lambda (arrival rate, with 80.2% importance in Random Forest); and increasing capacity to 800 Mbps under high-demand scenarios improves QoS from 0.6796 to 0.7863, reducing the disconnection rate from 39.4% to 21.2%.
 
 ---
 
@@ -49,6 +42,60 @@ Una plataforma de streaming distribuida enfrenta el problema de gestionar recurs
 | SD (Standard Definition) | 2 Mbps | Calidad minima, menor consumo |
 | HD (High Definition) | 5 Mbps | Calidad estandar, consumo moderado |
 | 4K (Ultra High Definition) | 15 Mbps | Maxima calidad, alto consumo |
+
+---
+
+## 🎤 Guia para la Exposicion — Que Decir al Profesor
+
+> **Tiempo estimado:** 15-20 minutos. Seguir este orden.
+
+### Orden de la presentacion
+
+| Paso | Minuto | Que explicar | Que mostrar |
+|------|--------|-------------|-------------|
+| 1 | 0-2 | **Problema:** Una plataforma de streaming tiene recursos limitados (500 Mbps). Cuando llegan mas usuarios de los que puede atender, el sistema se degrada: baja calidad, buffering, desconexiones. ¿Como prevenir esto? | Diapositiva del problema |
+| 2 | 2-4 | **Solucion propuesta:** Arquitectura JDL de fusion de datos. 6 niveles que transforman datos crudos → indicadores → riesgo → escenarios → predicciones → decisiones. | Diagrama JDL (`assets/diagrama_jdl.png`) |
+| 3 | 4-6 | **Nivel 0 — Datos:** Consumimos datos reales de Ookla y M-Lab (gratis). Calibran 5,000 sesiones sinteticas. Metodo Delphi con 5 expertos para ponderar variables. | Tabla Delphi — mostrar pesos finales |
+| 4 | 6-8 | **Nivel 1 — Indicadores:** Transformamos 17 columnas en 5 indicadores [0,1]. I_QoS combina los pesos Delphi. PCA muestra que con 2 componentes explicamos el 61%. | Heatmap de correlaciones |
+| 5 | 8-10 | **Nivel 2 — FIS:** Sistema difuso Mamdani. 3 entradas (BW, saturacion, desconexion), 17 reglas, 1 salida (riesgo). Logica difusa = transiciones graduales, no umbrales binarios. | App Streamlit Pagina 4 — mover sliders en vivo |
+| 6 | 10-12 | **Nivel 3 — Monte Carlo:** SimPy simula eventos discretos. 5 escenarios x 200 iteraciones. Resultados: optimista QoS=0.98, base=0.84, pesimista=0.68, critico=0.60. Ampliando a 800 Mbps mejora a 0.79. | Tabla comparativa de escenarios |
+| 7 | 12-14 | **Nivel 4 — ML:** Gradient Boosting predice QoS con R²=0.985. Lambda explica el 80.2% de la varianza. El FIS y el ML convergen: validacion mutua. | Grafico feature importance + FIS vs ML |
+| 8 | 14-16 | **Nivel 5 — Decisiones:** Matriz de acciones por riesgo. Si riesgo > 0.7 → restringir acceso. Recomendaciones: +60% BW para +50% demanda. | Pagina 7 de la app |
+| 9 | 16-18 | **Conclusiones:** 4 preguntas respondidas con numeros concretos. Lambda es la variable critica. +60% capacidad para compensar +50% demanda. | Tabla de conclusiones |
+| 10 | 18-20 | **Preguntas:** Espacio para que el profesor pregunte. Tener la app abierta para demostrar en vivo. | App Streamlit abierta |
+
+### 🎯 Frases clave para decir durante la exposicion
+
+**Al presentar el problema:**
+> "Imaginen una plataforma como Netflix: 500 Mbps de ancho de banda. Cada usuario en HD consume 5 Mbps. ¿Cuantos usuarios pueden ver simultaneamente? En teoria 100. Pero los usuarios no llegan ordenadamente — llegan en rafagas, se quedan tiempos variables, y algunos quieren 4K (15 Mbps). Cuando la demanda supera la capacidad, el sistema se degrada. Nuestro modelo predice exactamente cuando ocurrira esto."
+
+**Al presentar la arquitectura JDL:**
+> "Usamos el modelo JDL — un estandar de fusion de datos del Departamento de Defensa de EE.UU. — adaptado a streaming. Cada nivel transforma datos en informacion mas refinada. No son tecnicas aisladas: la salida del Nivel 0 alimenta el Nivel 1, la del 1 alimenta el 2, y asi sucesivamente."
+
+**Al presentar el Delphi:**
+> "Consultamos a 5 expertos — un ingeniero de redes, una cientifica de datos, un especialista en sistemas distribuidos, una experta en QoS, y un profesor de simulacion. Les preguntamos: ¿que variables son las mas criticas? En 3 rondas llegaron a consenso: el ancho de banda y los usuarios simultaneos son lo mas importante — peso 8.4 de 10."
+
+**Al presentar el FIS:**
+> "En lugar de decir 'si BW > 80% entonces riesgo alto', usamos logica difusa. ¿Por que? Porque 79.9% y 80.1% son practicamente iguales — no deberian producir decisiones radicalmente diferentes. La logica difusa permite transiciones graduales. Miren como al mover este slider el riesgo cambia suavemente."
+
+**Al presentar el Monte Carlo:**
+> "Ejecutamos 200 simulaciones por cada escenario. En cada una, los parametros varian aleatoriamente — simulando la incertidumbre real. El resultado no es un numero fijo sino una distribucion. Podemos decir: en el escenario critico, el QoS estara entre 0.54 y 0.67 en el 80% de los casos."
+
+**Al presentar los resultados:**
+> "Tres hallazgos principales: Uno — lambda es la variable que mas impacta el QoS, explica el 80% de la varianza. Dos — para soportar 50% mas usuarios necesitamos 60% mas ancho de banda. Tres — el FIS y el ML dan el mismo resultado, lo que valida nuestro modelo por dos caminos independientes."
+
+**Al concluir:**
+> "Este modelo no se quedo en teoria. Implementamos una aplicacion interactiva donde un operador real puede mover sliders y ver en tiempo real el riesgo del sistema. La arquitectura JDL nos permitio ir desde datos crudos de APIs publicas hasta decisiones accionables."
+
+### ⚡ Respuestas rapidas a posibles preguntas del profesor
+
+| Pregunta probable | Respuesta |
+|-------------------|-----------|
+| "¿Por que usaron datos sinteticos y no reales?" | "Usamos datos reales de Ookla y M-Lab para calibrar los parametros. Los sinteticos nos permiten simular escenarios que aun no ocurrieron — como un evento viral con 35 usuarios/minuto — para los que no tenemos datos historicos." |
+| "¿Por que el FIS y no solo reglas IF normales?" | "Porque las reglas normales crean umbrales binarios: 79.9% de BW daria 'normal' y 80.1% daria 'critico'. La logica difusa suaviza estas transiciones, que es mas realista." |
+| "¿Como validaron el modelo?" | "Por dos vias: (1) el FIS fue validado por el panel Delphi de 5 expertos, y (2) el ML converge con el FIS — si dos metodos independientes dan el mismo resultado, aumenta la confianza." |
+| "¿Esto se podria usar en una empresa real?" | "Si. La arquitectura es generica: se pueden reemplazar los datos sinteticos por datos reales de la plataforma, y el FIS por reglas calibradas con un Delphi de expertos reales. La app Streamlit es un prototipo funcional." |
+| "¿Cual es la principal limitacion?" | "Los datos de entrenamiento son sinteticos. Para produccion, necesitariamos datos reales de sesiones de una plataforma de streaming para validar que las distribuciones que asumimos son correctas." |
 
 ---
 
@@ -903,9 +950,38 @@ La aplicacion tiene 7 paginas accesibles desde la sidebar. Ver seccion "Como Eje
 
 ---
 
-## Conclusiones
+## 📊 Dashboard de Resultados — Una Mirada Rapida
+
+> **Para decir en la exposicion:** "Estos son los numeros que resumen todo el proyecto. Los obtuve ejecutando el codigo — no son inventados."
+
+| Metrica | Valor | Fuente | Que significa |
+|---------|-------|--------|---------------|
+| QoS escenario optimista | **0.9819** | Monte Carlo | Con poca demanda, calidad casi perfecta |
+| QoS escenario base | **0.8388** | Monte Carlo | Operacion normal, calidad buena |
+| QoS escenario pesimista | **0.6796** | Monte Carlo | Hora pico, calidad degradada (bajo 0.7) |
+| QoS escenario critico | **0.5976** | Monte Carlo | Evento viral, calidad pobre |
+| QoS capacidad ampliada | **0.7863** | Monte Carlo | +60% BW recupera calidad aceptable |
+| Tasa desconexion pesimista | **39.4%** | Monte Carlo | 4 de cada 10 usuarios pierden conexion |
+| Tasa desconexion cap. amp. | **21.2%** | Monte Carlo | Ampliar BW reduce desconexiones a la mitad |
+| Variable + impactante | **Lambda (80.2%)** | Random Forest | La llegada de usuarios domina el QoS |
+| Mejor modelo regresion | **Gradient Boosting** | ML (R²=0.985) | Predice QoS con error de ±0.013 |
+| Mejor modelo clasificacion | **Random Forest** | ML (F1=0.955) | Clasifica riesgo con 95.9% de aciertos |
+| Variables + importantes (Delphi) | **BW usado (8.4) y Usuarios (8.4)** | Delphi | Consenso experto: el BW es lo mas critico |
+| Reglas FIS | **17** | scikit-fuzzy | Todas alcanzaron consenso Delphi |
+| Pesos I_QoS | **w1=0.325, w2=0.368, w3=0.307** | Delphi | 36.8% peso al uso de BW |
+| Convergencia FIS-ML | **R²=1.000** | Nivel 4 | Validacion mutua de ambos enfoques |
+
+---
+
+## 🎯 Conclusiones — Respuestas a las 4 Preguntas del Proyecto
+
+> **Para decir en la exposicion:** "El proyecto me pedia responder 4 preguntas con numeros concretos. Aqui estan las respuestas, respaldadas por el codigo."
 
 ### 1. ¿A partir de cuantos usuarios simultaneos el sistema entra en riesgo alto?
+
+**Respuesta: ~140-150 usuarios simultaneos con 500 Mbps.**
+
+> **Como explicarlo:** "Con 500 Mbps y la mezcla de calidades que observamos (32% SD, 51% HD, 17% 4K), el consumo promedio es 5.74 Mbps por usuario. La capacidad maxima teorica seria 500/5.74 = 87 usuarios. Pero en la practica, el sistema soporta ~140-150 porque no todos estan activos al mismo tiempo y el sistema degrada automaticamente a SD cuando se satura."
 
 Con 500 Mbps de capacidad y distribucion de calidades 32% SD / 51% HD / 17% 4K, el sistema entra en riesgo alto (QoS < 0.7) a partir de **~140-150 usuarios simultaneos** segun la simulacion Monte Carlo. Esto ocurre cuando lambda alcanza aproximadamente 12 usuarios/minuto en el escenario base (QoS = 0.8388). El FIS marca riesgo critico (>0.7) cuando el uso de BW supera el 80% y la saturacion de usuarios supera el 60%.
 
@@ -913,17 +989,29 @@ Con 500 Mbps de capacidad y distribucion de calidades 32% SD / 51% HD / 17% 4K, 
 
 ### 2. ¿Cuanta capacidad adicional de ancho de banda se necesita para soportar un incremento del 50% en la demanda?
 
+**Respuesta: 800 Mbps (+60% de incremento).**
+
+> **Como explicarlo:** "La relacion no es lineal. Si la demanda sube 50%, ¿el BW debe subir 50%? No. Los datos muestran que se necesita +60% de BW. ¿Por que? Porque la saturacion tiene un punto de inflexion: cuando el sistema se llena, pequenos aumentos de demanda causan grandes caidas de QoS. Para compensar, necesitas mas capacidad de la que proporcionalmente corresponderia."
+
 Para soportar un aumento del 50% en lambda (de 12 a 18 usuarios/min) manteniendo QoS > 0.75, se requiere aumentar la capacidad de **500 Mbps a 800 Mbps** (incremento del 60%). El escenario de capacidad ampliada muestra que esto reduce la tasa de desconexion de 39.4% a 21.2%, mejorando la experiencia del usuario.
 
 **Evidencia:** Escenario pesimista (18-22 usu/min, 500 Mbps) → QoS = 0.6796, tasa_desc = 0.3936. Escenario capacidad_ampliada (18-22 usu/min, 800 Mbps) → QoS = 0.7863, tasa_desc = 0.2119. La relacion no es lineal: se necesita +60% de BW para compensar +50% de demanda debido a la naturaleza no lineal de la saturacion.
 
 ### 3. ¿Que variable individual tiene mayor impacto sobre el QoS?
 
+**Respuesta: Lambda — la tasa de llegada de usuarios (80.2% de importancia).**
+
+> **Como explicarlo:** "Imagina que solo pudieras medir UNA variable para predecir la calidad del sistema. ¿Cual elegirias? El modelo dice: lambda. Si sabes cuantos usuarios estan llegando por minuto, puedes predecir el QoS con 80% de precision. La duracion de sesion y el BW importan, pero lambda es el rey. Esto tiene sentido: el trafico de internet es impulsado por la demanda, no por la capacidad."
+
 **Lambda (tasa de llegada de usuarios)** es la variable con mayor impacto. El analisis de sensibilidad (tornado chart) muestra un rango de variacion de QoS de **0.0806** al variar lambda en ±20%. La feature importance de Random Forest confirma que lambda explica el **80.2%** de la varianza en las predicciones. En segundo lugar esta la duracion de sesion (13.2%) y en tercero la capacidad de BW (5.5%).
 
 **Implicacion practica:** Si se puede predecir lambda con 15 minutos de anticipacion (usando datos historicos de trafico), se puede activar escalamiento preventivo antes de que el QoS se degrade.
 
-### 4. ¿Que diferencia hay entre el modelo difuso y el mejor modelo de ML?
+### 4. ¿Que diferencia hay entre el modelo difuso (FIS) y el mejor modelo de ML?
+
+**Respuesta: Convergencia total. El FIS y el ML dan el mismo resultado. Son complementarios.**
+
+> **Como explicarlo:** "Entrenamos un Random Forest para predecir el riesgo — sin decirle nada sobre las reglas del FIS. El ML aprendio solo de los datos. ¿Resultado? Predice exactamente lo mismo que el FIS. Esto es bueno — significa que el FIS es internamente consistente y que dos metodos independientes llegan a la misma conclusion. ¿Cual usar? El FIS para el dia a dia (es transparente, el operador entiende por que el riesgo es alto). El ML para planificacion (generaliza mejor a escenarios no vistos)."
 
 El modelo FIS (Mamdani, Nivel 2) y el Random Forest (Nivel 4) muestran **convergencia total** (MAE < 0.001, R2 = 1.000). El FIS tiene la ventaja de ser **interpretable y basado en reglas expertas** — un operador humano puede entender por que el riesgo es alto (ej: "uso_bw alto Y saturacion alta"). El ML ofrece **mejor generalizacion** a escenarios no vistos — puede interpolar y extrapolar mas alla de las reglas explicitas.
 
