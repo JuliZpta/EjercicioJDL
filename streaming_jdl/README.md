@@ -43,59 +43,6 @@ Una plataforma de streaming distribuida enfrenta el problema de gestionar recurs
 | HD (High Definition) | 5 Mbps | Calidad estandar, consumo moderado |
 | 4K (Ultra High Definition) | 15 Mbps | Maxima calidad, alto consumo |
 
----
-
-## 🎤 Guia para la Exposicion — Que Decir al Profesor
-
-> **Tiempo estimado:** 15-20 minutos. Seguir este orden.
-
-### Orden de la presentacion
-
-| Paso | Minuto | Que explicar | Que mostrar |
-|------|--------|-------------|-------------|
-| 1 | 0-2 | **Problema:** Una plataforma de streaming tiene recursos limitados (500 Mbps). Cuando llegan mas usuarios de los que puede atender, el sistema se degrada: baja calidad, buffering, desconexiones. ¿Como prevenir esto? | Diapositiva del problema |
-| 2 | 2-4 | **Solucion propuesta:** Arquitectura JDL de fusion de datos. 6 niveles que transforman datos crudos → indicadores → riesgo → escenarios → predicciones → decisiones. | Diagrama JDL (`assets/diagrama_jdl.png`) |
-| 3 | 4-6 | **Nivel 0 — Datos:** Consumimos datos reales de Ookla y M-Lab (gratis). Calibran 5,000 sesiones sinteticas. Metodo Delphi con 5 expertos para ponderar variables. | Tabla Delphi — mostrar pesos finales |
-| 4 | 6-8 | **Nivel 1 — Indicadores:** Transformamos 17 columnas en 5 indicadores [0,1]. I_QoS combina los pesos Delphi. PCA muestra que con 2 componentes explicamos el 61%. | Heatmap de correlaciones |
-| 5 | 8-10 | **Nivel 2 — FIS:** Sistema difuso Mamdani. 3 entradas (BW, saturacion, desconexion), 17 reglas, 1 salida (riesgo). Logica difusa = transiciones graduales, no umbrales binarios. | App Streamlit Pagina 4 — mover sliders en vivo |
-| 6 | 10-12 | **Nivel 3 — Monte Carlo:** SimPy simula eventos discretos. 5 escenarios x 200 iteraciones. Resultados: optimista QoS=0.98, base=0.84, pesimista=0.68, critico=0.60. Ampliando a 800 Mbps mejora a 0.79. | Tabla comparativa de escenarios |
-| 7 | 12-14 | **Nivel 4 — ML:** Gradient Boosting predice QoS con R²=0.985. Lambda explica el 80.2% de la varianza. El FIS y el ML convergen: validacion mutua. | Grafico feature importance + FIS vs ML |
-| 8 | 14-16 | **Nivel 5 — Decisiones:** Matriz de acciones por riesgo. Si riesgo > 0.7 → restringir acceso. Recomendaciones: +60% BW para +50% demanda. | Pagina 7 de la app |
-| 9 | 16-18 | **Conclusiones:** 4 preguntas respondidas con numeros concretos. Lambda es la variable critica. +60% capacidad para compensar +50% demanda. | Tabla de conclusiones |
-| 10 | 18-20 | **Preguntas:** Espacio para que el profesor pregunte. Tener la app abierta para demostrar en vivo. | App Streamlit abierta |
-
-### 🎯 Frases clave para decir durante la exposicion
-
-**Al presentar el problema:**
-> "Imaginen una plataforma como Netflix: 500 Mbps de ancho de banda. Cada usuario en HD consume 5 Mbps. ¿Cuantos usuarios pueden ver simultaneamente? En teoria 100. Pero los usuarios no llegan ordenadamente — llegan en rafagas, se quedan tiempos variables, y algunos quieren 4K (15 Mbps). Cuando la demanda supera la capacidad, el sistema se degrada. Nuestro modelo predice exactamente cuando ocurrira esto."
-
-**Al presentar la arquitectura JDL:**
-> "Usamos el modelo JDL — un estandar de fusion de datos del Departamento de Defensa de EE.UU. — adaptado a streaming. Cada nivel transforma datos en informacion mas refinada. No son tecnicas aisladas: la salida del Nivel 0 alimenta el Nivel 1, la del 1 alimenta el 2, y asi sucesivamente."
-
-**Al presentar el Delphi:**
-> "Consultamos a 5 expertos — un ingeniero de redes, una cientifica de datos, un especialista en sistemas distribuidos, una experta en QoS, y un profesor de simulacion. Les preguntamos: ¿que variables son las mas criticas? En 3 rondas llegaron a consenso: el ancho de banda y los usuarios simultaneos son lo mas importante — peso 8.4 de 10."
-
-**Al presentar el FIS:**
-> "En lugar de decir 'si BW > 80% entonces riesgo alto', usamos logica difusa. ¿Por que? Porque 79.9% y 80.1% son practicamente iguales — no deberian producir decisiones radicalmente diferentes. La logica difusa permite transiciones graduales. Miren como al mover este slider el riesgo cambia suavemente."
-
-**Al presentar el Monte Carlo:**
-> "Ejecutamos 200 simulaciones por cada escenario. En cada una, los parametros varian aleatoriamente — simulando la incertidumbre real. El resultado no es un numero fijo sino una distribucion. Podemos decir: en el escenario critico, el QoS estara entre 0.54 y 0.67 en el 80% de los casos."
-
-**Al presentar los resultados:**
-> "Tres hallazgos principales: Uno — lambda es la variable que mas impacta el QoS, explica el 80% de la varianza. Dos — para soportar 50% mas usuarios necesitamos 60% mas ancho de banda. Tres — el FIS y el ML dan el mismo resultado, lo que valida nuestro modelo por dos caminos independientes."
-
-**Al concluir:**
-> "Este modelo no se quedo en teoria. Implementamos una aplicacion interactiva donde un operador real puede mover sliders y ver en tiempo real el riesgo del sistema. La arquitectura JDL nos permitio ir desde datos crudos de APIs publicas hasta decisiones accionables."
-
-### ⚡ Respuestas rapidas a posibles preguntas del profesor
-
-| Pregunta probable | Respuesta |
-|-------------------|-----------|
-| "¿Por que usaron datos sinteticos y no reales?" | "Usamos datos reales de Ookla y M-Lab para calibrar los parametros. Los sinteticos nos permiten simular escenarios que aun no ocurrieron — como un evento viral con 35 usuarios/minuto — para los que no tenemos datos historicos." |
-| "¿Por que el FIS y no solo reglas IF normales?" | "Porque las reglas normales crean umbrales binarios: 79.9% de BW daria 'normal' y 80.1% daria 'critico'. La logica difusa suaviza estas transiciones, que es mas realista." |
-| "¿Como validaron el modelo?" | "Por dos vias: (1) el FIS fue validado por el panel Delphi de 5 expertos, y (2) el ML converge con el FIS — si dos metodos independientes dan el mismo resultado, aumenta la confianza." |
-| "¿Esto se podria usar en una empresa real?" | "Si. La arquitectura es generica: se pueden reemplazar los datos sinteticos por datos reales de la plataforma, y el FIS por reglas calibradas con un Delphi de expertos reales. La app Streamlit es un prototipo funcional." |
-| "¿Cual es la principal limitacion?" | "Los datos de entrenamiento son sinteticos. Para produccion, necesitariamos datos reales de sesiones de una plataforma de streaming para validar que las distribuciones que asumimos son correctas." |
 
 ---
 
